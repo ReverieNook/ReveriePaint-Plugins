@@ -1,0 +1,45 @@
+{
+  "name": "ReveriePaint Plugins",
+  "description": "ReveriePaint 官方插件市场索引目录",
+  "updatedAt": "2026-12-15T13:32:16.221Z",
+  "plugins": [
+    {
+      "id": "top.lanrhyme.countdown",
+      "name": "Drawing Countdown",
+      "nameI18n": {
+        "zh-CN": "绘画倒计时"
+      },
+      "version": "1.0.0",
+      "minAppVersion": "1.12.0",
+      "maxAppVersion": null,
+      "apiVersion": 1,
+      "type": "script_js",
+      "author": "LanRhyme",
+      "description": "Floating drawing countdown timer with 1/3/5 min presets, custom duration, pause/resume/reset, collapsed pill progress ring, and finish toast.",
+      "descriptionI18n": {
+        "zh-CN": "悬浮式绘画倒计时工具：支持 1/3/5 分钟预设、自定义分钟数、暂停/继续/重置、折叠胶囊进度环与结束提示"
+      },
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/ReverieNook/reverie-plugin-countdown",
+      "repository": "https://github.com/ReverieNook/reverie-plugin-countdown",
+      "category": "Workflow",
+      "tags": [
+        "timer",
+        "countdown",
+        "pomodoro",
+        "workflow"
+      ],
+      "permissions": [],
+      "reviewed": true,
+      "manifestUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/top.lanrhyme.countdown/manifest.json",
+      "downloadUrl": "https://github.com/ReverieNook/reverie-plugin-countdown/releases/download/v1.0.0/top.lanrhyme.countdown.revplugin",
+      "iconUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/top.lanrhyme.countdown/icon.png",
+      "previewUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/top.lanrhyme.countdown/preview.png",
+      "pageUrl": "https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/top.lanrhyme.countdown",
+      "readmeUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/top.lanrhyme.countdown/README.md",
+      "readmeI18n": {
+        "zh-CN": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/top.lanrhyme.countdown/README.zh-CN.md"
+      }
+    }
+  ]
+}

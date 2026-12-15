@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "org.example.myplugin",
+  "name": "Example Plugin",
+  "version": "1.0.0",
+  "minAppVersion": "1.13.0",
+  "type": "script_js",
+  "author": "YourName",
+  "description": "Short summary of what this plugin does",
+  "license": "MIT",
+  "homepage": "https://github.com/yourname/your-plugin",
+  "category": "Utility",
+  "tags": ["example"],
+  "permissions": []
+}

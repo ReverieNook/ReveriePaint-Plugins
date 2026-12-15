@@ -1,0 +1,12 @@
+{
+  "downloadUrl": "https://github.com/yourname/your-plugin/releases/download/v1.0.0/org.example.myplugin.revplugin",
+  "repository": "https://github.com/yourname/your-plugin",
+  "homepage": "https://github.com/yourname/your-plugin",
+  "license": "MIT",
+  "nameI18n": {
+    "zh-CN": "示例插件"
+  },
+  "descriptionI18n": {
+    "zh-CN": "这里填写简体中文简介"
+  }
+}

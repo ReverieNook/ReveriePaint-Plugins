@@ -1,0 +1,21 @@
+{
+  "name": "绘画倒计时",
+  "description": "悬浮式绘画倒计时工具：支持 1/3/5 分钟预设、自定义分钟数、暂停/继续/重置、折叠胶囊进度环与结束提示",
+  "readme": "README.zh-CN.md",
+  "params": {
+    "defaultMinutes": "快速启动默认分钟数",
+    "showCollapsedStatus": "折叠胶囊显示倒计时与进度环",
+    "autoOpenOnAction": "触发快捷动作时自动打开面板"
+  },
+  "actions": {
+    "openPanel": "打开倒计时面板",
+    "start1": "开始 1 分钟倒计时",
+    "start3": "开始 3 分钟倒计时",
+    "start5": "开始 5 分钟倒计时",
+    "togglePause": "暂停 / 继续倒计时",
+    "resetTimer": "重置倒计时"
+  },
+  "panels": {
+    "timer": "绘画倒计时"
+  }
+}
