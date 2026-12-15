@@ -275,7 +275,7 @@ export function validatePluginDir(
   } else if (hasLocalZhReadme) {
     const rawZh = readFileSync(zhReadmePath, 'utf8');
     const plainZh = stripMarkdownCode(rawZh).trim();
-    if (!CJK_RE.test(plainZh)) {
+    if (!/[\u4e00-\u9fff]/.test(plainZh)) {
       errors.push(`${dirName}: ${zhReadmeRel} must contain Chinese documentation text`);
     }
   }
