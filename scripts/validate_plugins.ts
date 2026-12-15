@@ -7,6 +7,9 @@ import { join } from 'node:path';
 
 const PLUGIN_ID_RE = /^[a-z0-9][a-z0-9._-]{2,127}$/;
 const SEMVER_RE = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
+const ASCII_LETTER_RE = /[A-Za-z]/;
+const EN_WORD_RE = /[A-Za-z]{2,}/;
+const CJK_RE = /[\u4e00-\u9fff]/g;
 const VALID_TYPES = new Set(['filter_shader', 'script_js', 'pixel_wasm', 'resource_pack']);
 const VALID_PERMISSIONS = new Set([
   'document_meta',
@@ -76,16 +79,26 @@ function isSafeRelPath(p: unknown): p is string {
   return p.split('/').every((seg) => seg.length > 0 && seg !== '.' && seg !== '..' && !seg.endsWith('.') && !seg.endsWith(' '));
 }
 
-export function validatePluginDir(dirPath: string, dirName: string): { manifest: ManifestJson; market: MarketJson; errors: string[] } {
+function stripMarkdownCode(md: string): string {
+  return md
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`\n]+`/g, ' ');
+}
+
+export function validatePluginDir(
+  dirPath: string,
+  dirName: string,
+): { manifest: ManifestJson; market: MarketJson; errors: string[]; warnings: string[] } {
   const errors: string[] = [];
+  const warnings: string[] = [];
   const manifestPath = join(dirPath, 'manifest.json');
   const marketPath = join(dirPath, 'market.json');
 
   if (!existsSync(manifestPath)) {
-    return { manifest: {} as ManifestJson, market: {} as MarketJson, errors: [`${dirName}: missing manifest.json`] };
+    return { manifest: {} as ManifestJson, market: {} as MarketJson, errors: [`${dirName}: missing manifest.json`], warnings };
   }
   if (!existsSync(marketPath)) {
-    return { manifest: {} as ManifestJson, market: {} as MarketJson, errors: [`${dirName}: missing market.json`] };
+    return { manifest: {} as ManifestJson, market: {} as MarketJson, errors: [`${dirName}: missing market.json`], warnings };
   }
 
   let manifest: ManifestJson;
@@ -93,12 +106,12 @@ export function validatePluginDir(dirPath: string, dirName: string): { manifest:
   try {
     manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as ManifestJson;
   } catch (e) {
-    return { manifest: {} as ManifestJson, market: {} as MarketJson, errors: [`${dirName}: invalid manifest.json (${String(e)})`] };
+    return { manifest: {} as ManifestJson, market: {} as MarketJson, errors: [`${dirName}: invalid manifest.json (${String(e)})`], warnings };
   }
   try {
     market = JSON.parse(readFileSync(marketPath, 'utf8')) as MarketJson;
   } catch (e) {
-    return { manifest: {} as ManifestJson, market: {} as MarketJson, errors: [`${dirName}: invalid market.json (${String(e)})`] };
+    return { manifest: {} as ManifestJson, market: {} as MarketJson, errors: [`${dirName}: invalid market.json (${String(e)})`], warnings };
   }
 
   // manifest.json checks (matching PluginManifest.kt)
@@ -115,6 +128,11 @@ export function validatePluginDir(dirPath: string, dirName: string): { manifest:
   }
   if (typeof manifest.name !== 'string' || !manifest.name.trim() || manifest.name.length > 100) {
     errors.push(`${dirName}: invalid manifest.name`);
+  } else if (!ASCII_LETTER_RE.test(manifest.name)) {
+    errors.push(`${dirName}: manifest.name must use English or mixed English-Chinese (at least one [A-Za-z] letter), got '${manifest.name}'`);
+  }
+  if (typeof manifest.description !== 'string' || !manifest.description.trim() || manifest.description.length > 2000) {
+    errors.push(`${dirName}: manifest.description is required and must be <= 2000 chars (default English recommended)`);
   }
   if (typeof manifest.version !== 'string' || !SEMVER_RE.test(manifest.version)) {
     errors.push(`${dirName}: invalid manifest.version '${manifest.version}'`);
@@ -167,11 +185,15 @@ export function validatePluginDir(dirPath: string, dirName: string): { manifest:
   if (market.readmeUrl !== undefined && market.readmeUrl !== '' && !isHttpUrl(market.readmeUrl)) {
     errors.push(`${dirName}: market.readmeUrl must be http(s)://`);
   }
+  if (market.readmeI18n) {
+    for (const [loc, url] of Object.entries(market.readmeI18n)) {
+      if (!isHttpUrl(url)) {
+        errors.push(`${dirName}: market.readmeI18n['${loc}'] must be http(s)://`);
+      }
+    }
+  }
 
-  // Policy alignment (docs/plugin/PLUGIN-POLICY.md):
-  // - resource_pack: open-source license & repository optional
-  // - executable plugins (script_js / filter_shader / pixel_wasm):
-  //   either open-source with repository + license, or reviewed: true for closed/commercial plugins
+  // Policy alignment (docs/plugin/PLUGIN-POLICY.md)
   if (manifest.type !== 'resource_pack') {
     const hasRepo = typeof market.repository === 'string' && market.repository.trim().length > 0;
     const effectiveLicense = (market.license ?? manifest.license ?? '').trim();
@@ -183,16 +205,82 @@ export function validatePluginDir(dirPath: string, dirName: string): { manifest:
     }
   }
 
-  // Optional local relative files if present in index dir
+  // Optional local i18n file checks + zh-CN localization hints
+  let i18nZhName = market.nameI18n?.['zh-CN'] ?? market.nameI18n?.zh;
+  let i18nZhDesc = market.descriptionI18n?.['zh-CN'] ?? market.descriptionI18n?.zh;
+  let i18nZhReadmeRel: string | undefined;
+
   if (manifest.i18n) {
     for (const [loc, rel] of Object.entries(manifest.i18n)) {
       if (!isSafeRelPath(rel)) {
         errors.push(`${dirName}: unsafe i18n path '${rel}' for locale '${loc}'`);
+        continue;
+      }
+      const full = join(dirPath, rel);
+      if (existsSync(full)) {
+        try {
+          const obj = JSON.parse(readFileSync(full, 'utf8')) as {
+            name?: string;
+            description?: string;
+            readme?: string;
+          };
+          if (loc.toLowerCase() === 'zh-cn' || loc.toLowerCase() === 'zh') {
+            i18nZhName = i18nZhName || obj.name;
+            i18nZhDesc = i18nZhDesc || obj.description;
+            if (obj.readme) i18nZhReadmeRel = obj.readme;
+          }
+        } catch (e) {
+          errors.push(`${dirName}: invalid JSON in ${rel} (${String(e)})`);
+        }
       }
     }
   }
 
-  return { manifest, market, errors };
+  if (!i18nZhName) {
+    warnings.push(`${dirName}: recommended zh-CN localized name missing (i18n/zh-CN.json or market.json nameI18n['zh-CN'])`);
+  }
+  if (!i18nZhDesc) {
+    warnings.push(`${dirName}: recommended zh-CN localized description missing (i18n/zh-CN.json or market.json descriptionI18n['zh-CN'])`);
+  }
+
+  // Bilingual README enforcement (English README.md + Chinese README.zh-CN.md, or remote readmeUrl + readmeI18n['zh-CN'])
+  const enReadmeRel = manifest.readme && isSafeRelPath(manifest.readme) ? manifest.readme : 'README.md';
+  const enReadmePath = join(dirPath, enReadmeRel);
+  const hasLocalEnReadme = existsSync(enReadmePath);
+  const hasRemoteEnReadme = isHttpUrl(market.readmeUrl);
+
+  if (!hasLocalEnReadme && !hasRemoteEnReadme) {
+    errors.push(`${dirName}: English README is required (place README.md or set market.readmeUrl)`);
+  } else if (hasLocalEnReadme) {
+    const rawEn = readFileSync(enReadmePath, 'utf8');
+    const plainEn = stripMarkdownCode(rawEn).trim();
+    if (!EN_WORD_RE.test(plainEn)) {
+      errors.push(`${dirName}: ${enReadmeRel} must contain English documentation text`);
+    } else {
+      const cjkMatches = plainEn.match(CJK_RE)?.length ?? 0;
+      const enLetters = plainEn.match(/[A-Za-z]/g)?.length ?? 0;
+      if (cjkMatches > 0 && cjkMatches * 3 > enLetters) {
+        errors.push(`${dirName}: ${enReadmeRel} appears to contain primarily Chinese text; split Chinese docs into README.zh-CN.md`);
+      }
+    }
+  }
+
+  const zhReadmeRel = i18nZhReadmeRel && isSafeRelPath(i18nZhReadmeRel) ? i18nZhReadmeRel : 'README.zh-CN.md';
+  const zhReadmePath = join(dirPath, zhReadmeRel);
+  const hasLocalZhReadme = existsSync(zhReadmePath);
+  const hasRemoteZhReadme = isHttpUrl(market.readmeI18n?.['zh-CN'] ?? market.readmeI18n?.zh);
+
+  if (!hasLocalZhReadme && !hasRemoteZhReadme) {
+    errors.push(`${dirName}: Chinese README is required (place README.zh-CN.md or set market.readmeI18n['zh-CN'])`);
+  } else if (hasLocalZhReadme) {
+    const rawZh = readFileSync(zhReadmePath, 'utf8');
+    const plainZh = stripMarkdownCode(rawZh).trim();
+    if (!CJK_RE.test(plainZh)) {
+      errors.push(`${dirName}: ${zhReadmeRel} must contain Chinese documentation text`);
+    }
+  }
+
+  return { manifest, market, errors, warnings };
 }
 
 if (import.meta.main) {
@@ -208,11 +296,14 @@ if (import.meta.main) {
     .sort();
 
   const allErrors: string[] = [];
+  const allWarnings: string[] = [];
   for (const dirName of dirs) {
-    const { errors } = validatePluginDir(join(pluginRoot, dirName), dirName);
+    const { errors, warnings } = validatePluginDir(join(pluginRoot, dirName), dirName);
     allErrors.push(...errors);
+    allWarnings.push(...warnings);
   }
 
+  for (const w of allWarnings) console.warn(`WARN: ${w}`);
   if (allErrors.length > 0) {
     for (const err of allErrors) console.error(`ERROR: ${err}`);
     process.exit(1);

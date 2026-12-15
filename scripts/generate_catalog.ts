@@ -100,6 +100,17 @@ for (const dirName of dirs) {
       : undefined;
   const readmeUrl = market.readmeUrl || (localReadmeRel ? `${base}/plugin/${manifest.id}/${localReadmeRel}` : undefined);
 
+  // 自动探测同目录多语言 README（即使未配置 i18n/<locale>.json 也可自动映射）
+  for (const [locale, filename] of [
+    ['zh-CN', 'README.zh-CN.md'],
+    ['zh-TW', 'README.zh-TW.md'],
+    ['ja', 'README.ja.md'],
+  ] as const) {
+    if (!readmeI18n[locale] && existsSync(join(dirPath, filename))) {
+      readmeI18n[locale] = `${base}/plugin/${manifest.id}/${filename}`;
+    }
+  }
+
   plugins.push({
     id: manifest.id,
     name: manifest.name,

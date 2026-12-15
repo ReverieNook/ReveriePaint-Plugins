@@ -7,10 +7,14 @@
   "minAppVersion": "1.13.0",
   "type": "script_js",
   "author": "YourName",
-  "description": "Short summary of what this plugin does",
+  "description": "Short English summary of what this plugin does",
   "license": "MIT",
   "homepage": "https://github.com/yourname/your-plugin",
   "category": "Utility",
   "tags": ["example"],
-  "permissions": []
+  "permissions": [],
+  "readme": "README.md",
+  "i18n": {
+    "zh-CN": "i18n/zh-CN.json"
+  }
 }
