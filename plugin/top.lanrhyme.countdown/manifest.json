@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "top.lanrhyme.countdown",
   "name": "Drawing Countdown",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.12.0",
   "type": "script_js",
   "author": "LanRhyme",
@@ -73,8 +73,8 @@
       "description": "Floating countdown timer panel with presets and custom duration",
       "icon": "icon.png",
       "html": "ui/panel.html",
-      "width": 236,
-      "height": 272
+      "width": 224,
+      "height": 186
     }
   ]
 }

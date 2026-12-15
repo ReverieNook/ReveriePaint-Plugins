@@ -1,7 +1,7 @@
 {
   "name": "ReveriePaint Plugins",
   "description": "ReveriePaint 官方插件市场索引目录",
-  "updatedAt": "2026-12-15T13:32:16.221Z",
+  "updatedAt": "2026-12-15T14:09:44.168Z",
   "plugins": [
     {
       "id": "top.lanrhyme.countdown",
@@ -9,7 +9,7 @@
       "nameI18n": {
         "zh-CN": "绘画倒计时"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "minAppVersion": "1.12.0",
       "maxAppVersion": null,
       "apiVersion": 1,
@@ -32,7 +32,7 @@
       "permissions": [],
       "reviewed": true,
       "manifestUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/top.lanrhyme.countdown/manifest.json",
-      "downloadUrl": "https://github.com/ReverieNook/reverie-plugin-countdown/releases/download/v1.0.0/top.lanrhyme.countdown.revplugin",
+      "downloadUrl": "https://github.com/ReverieNook/reverie-plugin-countdown/releases/download/v1.0.1/top.lanrhyme.countdown.revplugin",
       "iconUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/top.lanrhyme.countdown/icon.png",
       "previewUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/top.lanrhyme.countdown/preview.png",
       "pageUrl": "https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/top.lanrhyme.countdown",

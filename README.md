@@ -27,7 +27,7 @@ ReveriePaint 官方插件市场索引仓库（纯索引模式：`index.json` 由
 
 | 名称 | ID | 类型 | 版本 | 作者 | 权限 | 下载 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Drawing Countdown](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/top.lanrhyme.countdown) | [`top.lanrhyme.countdown`](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/top.lanrhyme.countdown) | script_js | 1.0.0 | LanRhyme | — | [.revplugin](https://github.com/ReverieNook/reverie-plugin-countdown/releases/download/v1.0.0/top.lanrhyme.countdown.revplugin) |
+| [Drawing Countdown](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/top.lanrhyme.countdown) | [`top.lanrhyme.countdown`](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/top.lanrhyme.countdown) | script_js | 1.0.1 | LanRhyme | — | [.revplugin](https://github.com/ReverieNook/reverie-plugin-countdown/releases/download/v1.0.1/top.lanrhyme.countdown.revplugin) |
 
 ## 提交插件
 
