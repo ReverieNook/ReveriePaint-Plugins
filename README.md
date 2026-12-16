@@ -31,6 +31,7 @@ Official plugin marketplace index for ReveriePaint (index-only: `index.json` is 
 | Name | ID | Type | Version | Author | Permissions | Download |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Drawing Countdown](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/top.lanrhyme.countdown) | [`top.lanrhyme.countdown`](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/top.lanrhyme.countdown) | script_js | 1.0.1 | LanRhyme | — | [.revplugin](https://github.com/ReverieNook/reverie-plugin-countdown/releases/download/v1.0.1/top.lanrhyme.countdown.revplugin) |
+| [chi3d](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/xnye.chi3d) | [`xnye.chi3d`](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/xnye.chi3d) | script_js | 0.1.0 | xnye | document_meta, layer_write, file_io | [.revplugin](https://github.com/Xnye/chi3d/releases/download/v0.1.0/xnye.chi3d.revplugin) |
 
 ## Contributing
 

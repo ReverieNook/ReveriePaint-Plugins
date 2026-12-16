@@ -1,7 +1,7 @@
 {
   "name": "ReveriePaint Plugins",
   "description": "ReveriePaint 官方插件市场索引目录",
-  "updatedAt": "2026-12-15T14:09:44.168Z",
+  "updatedAt": "2026-12-16T12:25:20.017Z",
   "plugins": [
     {
       "id": "top.lanrhyme.countdown",
@@ -39,6 +39,49 @@
       "readmeUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/top.lanrhyme.countdown/README.md",
       "readmeI18n": {
         "zh-CN": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/top.lanrhyme.countdown/README.zh-CN.md"
+      }
+    },
+    {
+      "id": "xnye.chi3d",
+      "name": "chi3d",
+      "nameI18n": {
+        "zh-CN": "chi3d"
+      },
+      "version": "0.1.0",
+      "minAppVersion": "1.13.0",
+      "maxAppVersion": null,
+      "apiVersion": 1,
+      "type": "script_js",
+      "author": "xnye",
+      "description": "Offline 3D reference and posing studio for ReveriePaint: articulated mannequin, procedural forms, clay/toon/wireframe shading, floating reference mini-window, and smart layer stamping.",
+      "descriptionI18n": {
+        "zh-CN": "ReveriePaint 离线 3D 参考与摆拍工坊：内置可动关节木偶人偶、石膏几何体、二分明暗与透视线框、工坊/参考小窗双模式，支持智能直写新图层并衔接原生变换框。"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/Xnye/chi3d",
+      "repository": "https://github.com/Xnye/chi3d",
+      "category": "Reference",
+      "tags": [
+        "3d",
+        "pose",
+        "mannequin",
+        "reference",
+        "lighting"
+      ],
+      "permissions": [
+        "document_meta",
+        "layer_write",
+        "file_io"
+      ],
+      "reviewed": true,
+      "manifestUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/xnye.chi3d/manifest.json",
+      "downloadUrl": "https://github.com/Xnye/chi3d/releases/download/v0.1.0/xnye.chi3d.revplugin",
+      "iconUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/xnye.chi3d/icon.png",
+      "previewUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/xnye.chi3d/preview.png",
+      "pageUrl": "https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/xnye.chi3d",
+      "readmeUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/xnye.chi3d/README.md",
+      "readmeI18n": {
+        "zh-CN": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/xnye.chi3d/README.zh-CN.md"
       }
     }
   ]
