@@ -1,8 +1,43 @@
 {
   "name": "ReveriePaint Plugins",
   "description": "ReveriePaint 官方插件市场索引目录",
-  "updatedAt": "2026-12-16T12:25:20.017Z",
+  "updatedAt": "2026-12-16T16:21:54.409Z",
   "plugins": [
+    {
+      "id": "dev.drawingapps.onion-skin",
+      "name": "Onion Skin",
+      "nameI18n": {
+        "zh-CN": "洋葱皮"
+      },
+      "version": "1.0.0",
+      "minAppVersion": "1.14.0",
+      "maxAppVersion": null,
+      "apiVersion": 1,
+      "type": "script_js",
+      "author": "NorMimo",
+      "description": "Onion skin for the layer window: one toggle dims every layer and group except the one you are drawing on. A collapsible drawer holds the dim opacity slider; follows layer switches live, keeps group contents at full opacity, and restores everything when you leave the canvas",
+      "descriptionI18n": {
+        "zh-CN": "图层窗口洋葱皮: 一键淡化当前图层之外的图层与图层组, 突出作画层; 折叠抽屉内调节淡化透明度, 切层实时跟随, 图层组内部保持 100%, 退出画布自动恢复原样"
+      },
+      "license": "GPL-3.0",
+      "homepage": "",
+      "repository": "https://github.com/North-zhibei/reverie-plugin-onion-skin",
+      "category": "",
+      "tags": [],
+      "permissions": [
+        "document_meta",
+        "layer_read",
+        "layer_write"
+      ],
+      "reviewed": true,
+      "manifestUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/dev.drawingapps.onion-skin/manifest.json",
+      "downloadUrl": "https://github.com/North-zhibei/reverie-plugin-onion-skin/releases/download/v1.0.0/dev.drawingapps.onion-skin.revplugin",
+      "pageUrl": "https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/dev.drawingapps.onion-skin",
+      "readmeUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/dev.drawingapps.onion-skin/README.md",
+      "readmeI18n": {
+        "zh-CN": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/dev.drawingapps.onion-skin/README.zh-CN.md"
+      }
+    },
     {
       "id": "top.lanrhyme.countdown",
       "name": "Drawing Countdown",
