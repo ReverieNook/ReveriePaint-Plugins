@@ -1,7 +1,7 @@
 {
   "name": "ReveriePaint Plugins",
   "description": "ReveriePaint 官方插件市场索引目录",
-  "updatedAt": "2026-12-16T16:21:54.409Z",
+  "updatedAt": "2026-12-17T10:04:30.173Z",
   "plugins": [
     {
       "id": "dev.drawingapps.onion-skin",
@@ -82,15 +82,15 @@
       "nameI18n": {
         "zh-CN": "chi3d"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "1.13.0",
       "maxAppVersion": null,
       "apiVersion": 1,
       "type": "script_js",
-      "author": "xnye",
-      "description": "Offline 3D reference and posing studio for ReveriePaint: articulated mannequin, procedural forms, clay/toon/wireframe shading, floating reference mini-window, and smart layer stamping.",
+      "author": "Xnye",
+      "description": "3D mannequin reference tool: articulated figure, clay primitives, toon shading, perspective wireframe, reference mini-window, and reference layer stamping.",
       "descriptionI18n": {
-        "zh-CN": "ReveriePaint 离线 3D 参考与摆拍工坊：内置可动关节木偶人偶、石膏几何体、二分明暗与透视线框、工坊/参考小窗双模式，支持智能直写新图层并衔接原生变换框。"
+        "zh-CN": "3D木偶参考工具：可动关节人偶、石膏几何体、二分明暗、透视线框、参考小窗模式、生成参考图层"
       },
       "license": "MIT",
       "homepage": "https://github.com/Xnye/chi3d",
@@ -106,11 +106,12 @@
       "permissions": [
         "document_meta",
         "layer_write",
-        "file_io"
+        "file_io",
+        "workspace"
       ],
       "reviewed": true,
       "manifestUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/xnye.chi3d/manifest.json",
-      "downloadUrl": "https://github.com/Xnye/chi3d/releases/download/v0.1.0/xnye.chi3d.revplugin",
+      "downloadUrl": "https://github.com/Xnye/chi3d/releases/download/v0.2.0/xnye.chi3d.revplugin",
       "iconUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/xnye.chi3d/icon.png",
       "previewUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/xnye.chi3d/preview.png",
       "pageUrl": "https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/xnye.chi3d",
