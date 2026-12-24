@@ -1,7 +1,7 @@
 {
   "name": "ReveriePaint Plugins",
   "description": "ReveriePaint 官方插件市场索引目录",
-  "updatedAt": "2026-12-17T10:04:30.173Z",
+  "updatedAt": "2026-12-24T10:13:02.434Z",
   "plugins": [
     {
       "id": "dev.drawingapps.onion-skin",
@@ -82,7 +82,7 @@
       "nameI18n": {
         "zh-CN": "chi3d"
       },
-      "version": "0.2.0",
+      "version": "1.0.0",
       "minAppVersion": "1.13.0",
       "maxAppVersion": null,
       "apiVersion": 1,
@@ -101,7 +101,9 @@
         "pose",
         "mannequin",
         "reference",
-        "lighting"
+        "lighting",
+        "cel",
+        "cloth"
       ],
       "permissions": [
         "document_meta",
@@ -111,7 +113,7 @@
       ],
       "reviewed": true,
       "manifestUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/xnye.chi3d/manifest.json",
-      "downloadUrl": "https://github.com/Xnye/chi3d/releases/download/v0.2.0/xnye.chi3d.revplugin",
+      "downloadUrl": "https://github.com/Xnye/chi3d/releases/download/v1.0.0/xnye.chi3d.revplugin",
       "iconUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/xnye.chi3d/icon.png",
       "previewUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/xnye.chi3d/preview.png",
       "pageUrl": "https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/xnye.chi3d",

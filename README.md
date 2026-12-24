@@ -32,7 +32,7 @@ Official plugin marketplace index for ReveriePaint (index-only: `index.json` is 
 | --- | --- | --- | --- | --- | --- | --- |
 | [Onion Skin](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/dev.drawingapps.onion-skin) | [`dev.drawingapps.onion-skin`](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/dev.drawingapps.onion-skin) | script_js | 1.0.0 | NorMimo | document_meta, layer_read, layer_write | [.revplugin](https://github.com/North-zhibei/reverie-plugin-onion-skin/releases/download/v1.0.0/dev.drawingapps.onion-skin.revplugin) |
 | [Drawing Countdown](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/top.lanrhyme.countdown) | [`top.lanrhyme.countdown`](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/top.lanrhyme.countdown) | script_js | 1.0.1 | LanRhyme | — | [.revplugin](https://github.com/ReverieNook/reverie-plugin-countdown/releases/download/v1.0.1/top.lanrhyme.countdown.revplugin) |
-| [chi3d](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/xnye.chi3d) | [`xnye.chi3d`](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/xnye.chi3d) | script_js | 0.2.0 | Xnye | document_meta, layer_write, file_io, workspace | [.revplugin](https://github.com/Xnye/chi3d/releases/download/v0.2.0/xnye.chi3d.revplugin) |
+| [chi3d](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/xnye.chi3d) | [`xnye.chi3d`](https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/xnye.chi3d) | script_js | 1.0.0 | Xnye | document_meta, layer_write, file_io, workspace | [.revplugin](https://github.com/Xnye/chi3d/releases/download/v1.0.0/xnye.chi3d.revplugin) |
 
 ## Contributing
 
