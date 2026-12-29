@@ -1,0 +1,11 @@
+{
+  "downloadUrl": "https://raw.githubusercontent.com/yushao74/reverie-plugin-arcfin./792112a85ca1e537bfc25a5d8a86412539b61ed2/dist/art.huanmu.deck-0.8.0.revplugin",
+  "repository": "https://github.com/yushao74/reverie-plugin-arcfin.",
+  "license": "GPL-3.0-or-later",
+  "nameI18n": {
+    "zh-CN": "仿p5r笔刷界面"
+  },
+  "descriptionI18n": {
+    "zh-CN": "漫画风格的悬浮作画面板，提供调色、笔刷、图层、视角、工具和计时。"
+  }
+}
