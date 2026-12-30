@@ -1,8 +1,47 @@
 {
   "name": "ReveriePaint Plugins",
   "description": "ReveriePaint 官方插件市场索引目录",
-  "updatedAt": "2026-12-29T17:13:01.126Z",
+  "updatedAt": "2026-12-30T00:20:13.865Z",
   "plugins": [
+    {
+      "id": "art.huanmu.deck",
+      "name": "仿p5r笔刷界面",
+      "nameI18n": {
+        "zh-CN": "仿p5r笔刷界面"
+      },
+      "version": "0.8.1",
+      "minAppVersion": "1.14.0",
+      "maxAppVersion": null,
+      "apiVersion": 1,
+      "type": "script_js",
+      "author": "huanmu",
+      "description": "A comic-inspired floating painting panel with color, brush, layer, view, tool and timer controls.",
+      "descriptionI18n": {
+        "zh-CN": "漫画风格的悬浮作画面板，提供调色、笔刷、图层、视角、工具和计时。"
+      },
+      "license": "GPL-3.0-or-later",
+      "homepage": "",
+      "repository": "https://github.com/yushao74/reverie-plugin-arcfin.",
+      "category": "",
+      "tags": [],
+      "permissions": [
+        "document_meta",
+        "layer_read",
+        "layer_write",
+        "palette_read",
+        "palette_write"
+      ],
+      "reviewed": true,
+      "manifestUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/art.huanmu.deck/manifest.json",
+      "downloadUrl": "https://raw.githubusercontent.com/yushao74/reverie-plugin-arcfin./fab9a6d6d863bb6dc98004d3a6325dc2ae74ddd7/dist/art.huanmu.deck-0.8.1.revplugin",
+      "iconUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/art.huanmu.deck/icon.png",
+      "previewUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/art.huanmu.deck/preview.png",
+      "pageUrl": "https://github.com/ReverieNook/ReveriePaint-Plugins/tree/main/plugin/art.huanmu.deck",
+      "readmeUrl": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/art.huanmu.deck/README.md",
+      "readmeI18n": {
+        "zh-CN": "https://reverienook.github.io/ReveriePaint-Plugins/plugin/art.huanmu.deck/README.zh-CN.md"
+      }
+    },
     {
       "id": "dev.drawingapps.onion-skin",
       "name": "Onion Skin",
