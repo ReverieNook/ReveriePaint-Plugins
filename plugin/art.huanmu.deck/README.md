@@ -1,4 +1,4 @@
-# P5R-inspired Brush Panel 0.8.0
+# P5R-inspired Brush Panel 0.8.1
 
 A comic-inspired floating painting panel for ReveriePaint 1.14.0 or newer. The Chinese display name is 仿p5r笔刷界面. This is an independent fan-made interface and is not affiliated with the creators of Persona 5 Royal.
 
